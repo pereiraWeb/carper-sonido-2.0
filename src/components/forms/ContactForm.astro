@@ -349,7 +349,7 @@ const honeypotId = `${HONEYPOT_FIELD_NAME}-${Math.random().toString(36).slice(2,
 								focusStatus();
 								return;
 							}
-							response = { success: true, message: raw?.next || '' };
+							response = { success: true, message: '' };
 						} else {
 							response = raw as ContactResponse | null;
 
