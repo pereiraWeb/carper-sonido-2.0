@@ -1,0 +1,9 @@
+# Despliegue en Netlify (Astro).
+# El adaptador @astrojs/netlify solo se instala aquí; en Vercel/local se sigue usando @astrojs/vercel (ver astro.config.netlify.mjs).
+# El paso final genera contacto.html en vez de contacto/index.html: URLs sin barra final, como las canónicas.
+[build]
+  command = "npm install --no-save @astrojs/netlify@^8.3.0 astro@^7 && npm run build -- --config astro.config.netlify.mjs && find dist -mindepth 2 -name index.html | while read -r f; do mv $f ${f%/index.html}.html; done"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
